@@ -1,0 +1,688 @@
+\ifdefined\iscombined
+\else
+	\documentclass{article}
+	\usepackage{amsmath}
+	\usepackage{mathtools}
+	\usepackage{changepage}
+	\usepackage{sectsty}
+	\usepackage{braket}
+	\usepackage{hyperref}
+	\usepackage{fancyhdr}
+	\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+	\usepackage{float}
+	\usepackage{tikz}
+	\usetikzlibrary{arrows,calc,patterns,decorations.pathmorphing,decorations.markings,shapes.geometric}
+
+	\hypersetup{
+		colorlinks=true,
+		linkcolor=blue,
+		filecolor=magenta,
+		urlcolor=blue,
+		citecolor=blue,
+		anchorcolor=blue
+	}
+
+	\setlength{\parindent}{0cm}
+
+	\sectionfont{\fontsize{12}{12}\bfseries}
+
+	\newcounter{subexercise}
+	\newcounter{step}
+	\newcounter{exerciseidx}
+	\renewcommand{\thesubexercise}{\alph{subexercise}}
+	\renewcommand{\thestep}{\Roman{step}}
+	\renewcommand{\theHsubexercise}{\arabic{exerciseidx}.\arabic{subexercise}}
+	\renewcommand{\theHstep}{\arabic{exerciseidx}.\arabic{subexercise}.\arabic{step}}
+
+	\newenvironment{exercise}[1]{
+		\refstepcounter{exerciseidx}
+		\setcounter{subexercise}{0}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{Exercise #1.}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{subexercise}{
+		\setcounter{step}{0}
+		\refstepcounter{subexercise}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{(\thesubexercise)}
+		\ignorespaces
+	}{
+		\par
+		\vspace{1em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{solution}{
+		\vspace{.5em}
+		\par
+		\begin{adjustwidth}{1.5em}{}
+		\textbf{Solution:}
+		\par
+		\vspace{.5em}
+	}{
+		\vspace{1em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{step}{
+		\refstepcounter{step}
+		\vspace{1em}\par\noindent
+		\ignorespaces\noindent\textbf{(\thestep)}
+		\ignorespaces
+	}{
+		\par
+		\vspace{1.5em}
+	}
+
+	\newcommand{\defref}[1]{\ref{#1}}
+	\newcommand{\thmref}[1]{\ref{#1}}
+
+	\date{
+		\vspace{-.75em}
+		{\large \today}
+	}
+
+	\title{
+		\vspace*{-1.5em}
+		{\Huge Chapter 1} \\
+		\vspace{-1em}
+		\rule{\textwidth/4}{.01em} \\
+		\vspace{-.25em}
+		{\Large Exercises}
+		\vspace{-.75em}
+	}
+
+	\author{
+		{\large Matthew Farah}
+	}
+
+	\fancyhead{}
+	\fancyhead[L]{\today}
+	\fancyhead[R]{Chapter 1 - Exercises}
+
+	\begin{document}
+
+	\maketitle
+	\pagestyle{fancy}
+\fi
+
+\begin{exercise}{1}
+	For the given sets $S$ and $T$, find $S \triangle T$.
+\end{exercise}
+
+\begin{subexercise}
+	$S = \left\{2,\, 5,\, \sqrt{2},\, \pi,\, \dfrac{5}{2}\right\}$ and $T = \left\{4,\, 6,\, \sqrt{2},\, \dfrac{3}{2}\right\}$.
+\end{subexercise}
+
+\begin{solution}
+	\begin{align*}
+		S \triangle T &= (S - T) \cup (T - S) \\\\
+			&= \left\{2,\, 5,\, \pi,\, \dfrac{5}{2}\right\} \cup \left\{4,\, 6,\, \dfrac{3}{2}\right\} \\\\
+			&= \left\{\dfrac{3}{2},\, 2,\, \dfrac{5}{2},\, \pi,\, 4,\, 5,\, 6\right\}
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S = \left\{ \begin{pmatrix} 1 & 3 \\ 4 & 6 \end{pmatrix},\, \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix},\, \begin{pmatrix} 5 & 8 \\ 0 & -1 \end{pmatrix},\, \begin{pmatrix} 1 & 1 \\ 1 & \pi \end{pmatrix} \right\}$ and $T = \left\{ \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix},\, \begin{pmatrix} 5 & 8 \\ 0 & 1 \end{pmatrix},\, \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \right\}$.
+\end{subexercise}
+
+\begin{solution}
+	\begin{align*}
+		S \triangle T &= (S - T) \cup (T - S) \\\\
+			&= \left\{ \begin{pmatrix} 1 & 3 \\ 4 & 6 \end{pmatrix},\, \begin{pmatrix} 5 & 8 \\ 0 & -1 \end{pmatrix},\, \begin{pmatrix} 1 & 1 \\ 1 & \pi \end{pmatrix} \right\} \cup \left\{ \begin{pmatrix} 5 & 8 \\ 0 & 1 \end{pmatrix},\, \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \right\} \\\\
+			&= \left\{ \begin{pmatrix} 1 & 3 \\ 4 & 6 \end{pmatrix},\, \begin{pmatrix} 5 & 8 \\ 0 & -1 \end{pmatrix},\, \begin{pmatrix} 1 & 1 \\ 1 & \pi \end{pmatrix},\, \begin{pmatrix} 5 & 8 \\ 0 & 1 \end{pmatrix},\, \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \right\}
+	\end{align*}
+\end{solution}
+
+\begin{exercise}{2}
+	If $A$, $B$, and $C$ are the sets of points inside the three circles below:
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}
+			\def\firstcircle{(0,0.55) circle (1.2)}
+			\def\secondcircle{(-0.55,-0.45) circle (1.2)}
+			\def\thirdcircle{(0.55,-0.45) circle (1.2)}
+
+			\draw \firstcircle;
+			\draw \secondcircle;
+			\draw \thirdcircle;
+
+			\node at (0,1.4) {$A$};
+			\node at (-1.5,-0.5) {$B$};
+			\node at (1.5,-0.5) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	What region represents $(A \triangle B) \triangle C$?
+\end{exercise}
+
+\begin{solution}
+	We know $A \triangle B$ looks like:
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}
+			\def\firstcircle{(0,0.55) circle (1.2)}
+			\def\secondcircle{(-0.55,-0.45) circle (1.2)}
+			\def\thirdcircle{(0.55,-0.45) circle (1.2)}
+
+			\fill[gray!40, even odd rule] \firstcircle \secondcircle;
+			\draw \firstcircle;
+			\draw \secondcircle;
+			\draw \thirdcircle;
+
+			\node at (0,1.4) {$A$};
+			\node at (-1.5,-0.5) {$B$};
+			\node at (1.5,-0.5) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	So therefore $(A \triangle B) \triangle C$ is:
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}
+			\def\firstcircle{(0,0.55) circle (1.2)}
+			\def\secondcircle{(-0.55,-0.45) circle (1.2)}
+			\def\thirdcircle{(0.55,-0.45) circle (1.2)}
+
+			\fill[gray!40, even odd rule] \firstcircle \secondcircle \thirdcircle;
+			\begin{scope}
+				\clip \firstcircle;
+				\clip \secondcircle;
+				\clip \thirdcircle;
+				\fill[white] (-3,-3) rectangle (3,3);
+			\end{scope}
+			\draw \firstcircle;
+			\draw \secondcircle;
+			\draw \thirdcircle;
+
+			\node at (0,1.4) {$A$};
+			\node at (-1.5,-0.5) {$B$};
+			\node at (1.5,-0.5) {$C$};
+		\end{tikzpicture}
+	\end{center}
+\end{solution}
+
+\begin{exercise}{3}
+	In each case, determine whether or not the given $*$ is a binary operation on the given set $S$.
+\end{exercise}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a + b^2$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator on $S$, since $\mathbb{Z}$ is closed under multiplication and addition.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a^2 b^3$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator on $\mathbb{Z}$, since $\mathbb{Z}$ is closed under multiplication.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{R}$, $a * b \coloneq \dfrac{a}{a^2 + b^2}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is not a binary operator on $S$, since $0 * 0 = \dfrac{0}{0^2 + 0^2} = \dfrac{0}{0}$, which is undefined.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq \dfrac{a^2 + 2ab + b^2}{a + b}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is not a binary operator on $S$, since $0 * 0 = \dfrac{0^2 + 2(0)(0) + 0^2}{0 + 0} = \dfrac{0}{0}$, which is undefined. Although $\dfrac{a^2 + 2ab + b^2}{a + b} = \dfrac{(a+b)^2}{a+b} = a + b$, this \underline{only} holds when $a + b \neq 0$. Hence, even though $a + b$ and $\dfrac{a^2 + 2ab + b^2}{a + b}$ is equivalent to $a + b$ for most $a, b \in \mathbb{Z}$ it is still undefined when $a + b = 0$. Thus, $*$ cannot be a binary operator on $S$.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a + b - ab$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator on $S$, since $\mathbb{Z}$ is closed under addition, subtraction, and multiplication.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{R}$, $a * b \coloneq b$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator on $S$.
+\end{solution}
+
+\begin{subexercise}
+	$S = \set{1,\, -2,\, 3,\, 2,\, -4}$, $a * b \coloneq |b|$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is not a binary operator on $S$, since $2 * (-4) = |-4| = 4$ does not belong to $S$.
+\end{solution}
+
+\begin{subexercise}
+	$S = \set{1,\, 6,\, 3,\, 2,\, 18}$, $a * b \coloneq ab$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is not a binary operator on $S$, since $2 * 18 = (2)(18) = 36$, which does not belong to $S$.
+\end{solution}
+
+\begin{subexercise}
+	$S$ is the set of all $2 \times 2$ matrices with real entries, $\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} \coloneq \begin{pmatrix} a_1 + b_1 & a_2 + b_2 \\ a_3 + b_3 & a_4 + b_4 \end{pmatrix}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator, since $\mathbb{R}$ is closed under addition.
+\end{solution}
+
+\begin{subexercise}
+	$S$ is the set of all subsets of a set $X$, $A * B \coloneq (A \triangle B) \triangle B$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ is a binary operator, since $(A \triangle B) \triangle B = A \in S$ for all $A, B \in S$.
+\end{solution}
+
+\begin{exercise}{4}
+	Consider division on $\mathbb{R}^+$.
+\end{exercise}
+
+\begin{subexercise}
+	Is it commutative?
+\end{subexercise}
+
+\begin{solution}
+	No. $1 \div 2 \neq 2 \div 1$.
+\end{solution}
+
+\begin{subexercise}
+	Is it associative?
+\end{subexercise}
+
+\begin{solution}
+	No. $(1 \div 3) \div 2 = \dfrac{1}{6} \neq \dfrac{2}{3} = 1 \div (3 \div 2)$.
+\end{solution}
+
+\begin{exercise}{5}
+	Consider the intersection operator on a set $S$, where $S$ is the set of all subsets of a set $X$.
+\end{exercise}
+
+\begin{subexercise}
+	Is it commutative?
+\end{subexercise}
+
+\begin{solution}
+	Yes. To prove this, let $A, B \in S$ and observe that:
+	\begin{align*}
+		A \cap B &= \set{x \in X : x \in A \land x \in B} && \text{(By definition of intersection)} \\
+			&= \set{x \in X : x \in B \land x \in A} && \text{(By commutativity of conjunction)} \\
+			&= B \cap A && \text{(By definition of intersection)}
+	\end{align*}
+	Thus, since $A \cap B = B \cap A$, set intersection is commutative.
+\end{solution}
+
+\begin{subexercise}
+	Is it associative?
+\end{subexercise}
+
+\begin{solution}
+	Yes. To prove this, let $A, B, C \in S$ and observe that:
+	\begin{align*}
+		(A \cap B) \cap C &= \set{x \in X : x \in A \land x \in B} \cap C && \text{(By definition of intersection)} \\
+			&= \set{x \in X : (x \in A \land x \in B) \land x \in C} && \text{(By definition of intersection)} \\
+			&= \set{x \in X : x \in A \land (x \in B \land x \in C)} && \text{(By associativity of conjunction)} \\
+			&= A \cap \set{x \in X : x \in B \land x \in C} && \text{(By definition of intersection)} \\
+			&= A \cap (B \cap C)
+	\end{align*}
+	Thus, since $(A \cap B) \cap C = A \cap (B \cap C)$, set intersection is associative.
+\end{solution}
+
+\begin{exercise}{6}
+	For each of the operators in exercise 3.) where $*$ was indeed a binary operator on $S$, determine whether $*$ was commutative, associative, both, or neither.
+\end{exercise}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a + b^2$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is not commutative on $S$, since:
+	\begin{align*}
+		1 * 2 = 1 + 2^2 = 1 + 4 = 5 \neq 3 = 2 + 1^2 = 2 * 1.
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is not associative on $S$, since:
+	\begin{align*}
+		(1 * 2) * 3 = (1 + 2^2) * 3 = 5 + 3^2 = 14 \neq 122 = 1 + 11^2 = 1 * (2 + 3^2) = 1 * (2 * 3).
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a^2 b^3$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is not commutative on $S$, since:
+	\begin{align*}
+		1 * 2 = 1^2 \cdot 2^3 = 8 \neq 4 = 2^2 \cdot 1^3 = 2 * 1.
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is not associative on $S$, since:
+	\begin{align*}
+		(1 * 2) * 3 = (1^2 \cdot 2^3) * 3 = 8^2 \cdot 3^3 = 1728 \neq 1\,259\,712 = 1^2 \cdot 108^3 = 1 * (2^2 \cdot 3^3) = 1 * (2 * 3).
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{R}$, $a * b \coloneq \dfrac{a}{a^2 + b^2}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was determined not to be a binary operator on $S$, so we need not consider it.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq \dfrac{a^2 + 2ab + b^2}{a + b}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was determined not to be a binary operator on $S$, so we need not consider it.
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{Z}$, $a * b \coloneq a + b - ab$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is indeed commutative on $S$, since for arbitrary $a, b \in S$:
+	\begin{align*}
+		a * b &= a + b - ab && \text{(By definition of $*$)} \\
+		&= b + a - ab && \text{(By commutativity of addition over $\mathbb{Z}$)} \\
+		&= b + a - ba && \text{(By commutativity of multiplication over $\mathbb{Z}$)} \\
+		&= b * a && \text{(By definition of $*$)}
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is indeed associative on $S$, since for arbitrary $a, b, c \in S$:
+	\begin{align*}
+		(a * b) * c &= (a + b - ab) * c && \text{(By definition of $*$)} \\
+		&= (a + b - ab) + c - (a + b - ab)(c) && \text{(By definition of $*$)} \\
+		&= a + b - ab + c - ac - bc + abc && \text{(By distributivity of multiplication over addition on $\mathbb{Z}$)} \\
+		&= a + b + c - bc - ab - ac + abc && \text{(By commutativity of addition over $\mathbb{Z}$)} \\
+		&= a + (b + c - bc) - a(b + c - bc) && \text{(By distributivity of multiplication over addition on $\mathbb{Z}$)} \\
+		&= a * (b + c - bc) && \text{(By definition of $*$)} \\
+		&= a * (b * c) && \text{(By definition of $*$)}
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S = \mathbb{R}$, $a * b \coloneq b$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is not commutative on $S$, since:
+
+	\begin{align*}
+		1 * 0 = 0 \neq 1 = 0 * 1.
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is indeed associative on $S$, since for arbitrary $a, b, c \in S$:
+	\begin{align*}
+		(a * b) * c &= b * c && \text{(By definition of $*$)} \\
+			&= c && \text{(By definition of $*$)} \\
+			&= a * c && \text{(By definition of $*$)} \\
+			&= a * (b * c) && \text{(By definition of $*$)}
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S = \set{1,\, -2,\, 3,\, 2,\, -4}$, $a * b \coloneq |b|$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was determined not to be a binary operator on $S$, so we need not consider it.
+\end{solution}
+
+\begin{subexercise}
+	$S = \set{1,\, 6,\, 3,\, 2,\, 18}$, $a * b \coloneq ab$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was determined not to be a binary operator on $S$, so we need not consider it.
+\end{solution}
+
+\begin{subexercise}
+	$S$ is the set of all $2 \times 2$ matrices with real entries, $\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} \coloneq \begin{pmatrix} a_1 + b_1 & a_2 + b_2 \\ a_3 + b_3 & a_4 + b_4 \end{pmatrix}$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is indeed commutative on $S$, since for arbitrary $\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix}, \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} \in S$: \\
+
+	\begin{align*}
+		\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} &= \begin{pmatrix} a_1 + b_1 & a_2 + b_2 \\ a_3 + b_3 & a_4 + b_4 \end{pmatrix} && \text{(By definition of $*$)} \\\\
+		&= \begin{pmatrix} b_1 + a_1 & b_2 + a_2 \\ b_3 + a_3 & b_4 + a_4 \end{pmatrix} && \text{(By commutativity of addition over $\mathbb{R}$)} \\\\
+		&= \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} * \begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} && \text{(By definition of $*$)}
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is indeed associative on $S$, since for arbitrary $\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix}, \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix}, \begin{pmatrix} c_1 & c_2 \\ c_3 & c_4 \end{pmatrix} \in S$: \\
+
+	\begin{align*}
+		\left(\begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix}\right) * \begin{pmatrix} c_1 & c_2 \\ c_3 & c_4 \end{pmatrix} &= \begin{pmatrix} a_1 + b_1 & a_2 + b_2 \\ a_3 + b_3 & a_4 + b_4 \end{pmatrix} * \begin{pmatrix} c_1 & c_2 \\ c_3 & c_4 \end{pmatrix} && \text{(By definition of $*$)} \\\\
+		&= \begin{pmatrix} (a_1 + b_1) + c_1 & (a_2 + b_2) + c_2 \\ (a_3 + b_3) + c_3 & (a_4 + b_4) + c_4 \end{pmatrix} && \text{(By definition of $*$)} \\\\
+		&= \begin{pmatrix} a_1 + (b_1 + c_1) & a_2 + (b_2 + c_2) \\ a_3 + (b_3 + c_3) & a_4 + (b_4 + c_4) \end{pmatrix} && \text{(By associativity of addition over $\mathbb{R}$)} \\\\
+		&= \begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \begin{pmatrix} b_1 + c_1 & b_2 + c_2 \\ b_3 + c_3 & b_4 + c_4 \end{pmatrix} && \text{(By definition of $*$)} \\\\
+		&= \begin{pmatrix} a_1 & a_2 \\ a_3 & a_4 \end{pmatrix} * \left(\begin{pmatrix} b_1 & b_2 \\ b_3 & b_4 \end{pmatrix} * \begin{pmatrix} c_1 & c_2 \\ c_3 & c_4 \end{pmatrix}\right) && \text{(By definition of $*$)}
+	\end{align*}
+\end{solution}
+
+\begin{subexercise}
+	$S$ is the set of all subsets of a set $X$, $A * B \coloneq (A \triangle B) \triangle B$.
+\end{subexercise}
+
+\begin{solution}
+	$*$ was found to be a binary operator on $S$, so we must:
+
+	\begin{step}
+		Determine if $*$ is commutative on $S$.
+	\end{step}
+
+	$*$ is not commutative on $S$, since for any nonempty set $X$:
+
+	\begin{align*}
+		X * \emptyset = (X \triangle \emptyset) \triangle \emptyset = X \triangle \emptyset = X \neq \emptyset = X \triangle X = (\emptyset \triangle X) \triangle X = \emptyset * X. \\
+	\end{align*}
+
+	\begin{step}
+		Determine if $*$ is associative on $S$.
+	\end{step}
+
+	$*$ is indeed associative on $S$, since:
+	\begin{align*}
+		\left( A * B \right) * C &= \left( \left( A \triangle B \right) \triangle B \right) * C \\
+			&= A * C \\
+			&= (A \triangle C) \triangle C \\
+			&= A \\
+			&= \left( A \triangle B \right) \triangle B \\
+			&= A * B \\
+			&= A * \left( \left( B \triangle C \right) \triangle C \right) \\
+			&= A * \left( B * C \right)
+	\end{align*}
+\end{solution}
+
+\begin{exercise}{7}
+	Let $X$ be a set and let $S$ be the set of all subsets of $X$. Show that:
+\end{exercise}
+
+\begin{subexercise}
+	$\triangle$ is a commutative operator on $S$.
+\end{subexercise}
+
+\begin{solution}
+	Let $A, B \in S$ be arbitrary. To prove this, observe that:
+	\begin{align*}
+		A \triangle B &= (A \cup B) - (A \cap B) && \text{(By definition of $\triangle$)} \\
+			&= \set{x \in X \colon x \in A \lor x \in B} - \set{x \in X : x \in A \land x \in B} && \text{(By definition of set union and set intersection)} \\
+			&= \set{x \in X \colon x \in B \lor x \in A} - \set{x \in X : x \in B \land x \in A} && \text{(By commutativity of conjunction)} \\
+			&= (B \cup A) - (B \cap A) && \text{(By definition of set union and set intersection)} \\
+			&= B \triangle A && \text{(By definition of $\triangle$)}
+	\end{align*}
+	Thus, since $A \triangle B = B \triangle A$, $\triangle$ is commutative on $S$.
+\end{solution}
+
+\begin{subexercise}
+	$\triangle$ is an associative operator on $S$.
+\end{subexercise}
+
+\begin{solution}
+	Let $A, B, C \in S$ be arbitrary. To prove this, observe that:
+
+	\begin{align*}
+		x \in (A \triangle (B \triangle C)) &\iff (x \in A \land x \notin (B \triangle C)) \lor (x \notin A \land x \in (B \triangle C)) && \text{(By def.\ of $\triangle$)} \\\\
+		&\iff \begin{aligned}[t] &(x \in A \land ((x \notin B \land x \notin C) \lor (x \in B \land x \in C))) \\ &\quad{} \lor (x \notin A \land ((x \in B \land x \notin C) \lor (x \notin B \land x \in C))) \end{aligned} && \text{(By def.\ of $\triangle$)} \\\\
+		&\iff \begin{aligned}[t] &(x \in A \land (x \notin B \land x \notin C)) \lor (x \in A \land (x \in B \land x \in C)) \\ &\quad{} \lor (x \notin A \land (x \in B \land x \notin C)) \lor (x \notin A \land (x \notin B \land x \in C)) \end{aligned} && \text{(By distrib.\ of $\land$ over $\lor$)} \\\\
+		&\iff \begin{aligned}[t] &((x \in A \land x \notin B) \land x \notin C) \lor ((x \in A \land x \in B) \land x \in C) \\ &\quad{} \lor ((x \notin A \land x \in B) \land x \notin C) \lor ((x \notin A \land x \notin B) \land x \in C) \end{aligned} && \text{(By assoc.\ of $\land$)} \\\\
+		&\iff \begin{aligned}[t] &((x \in A \land x \notin B) \land x \notin C) \lor ((x \notin A \land x \in B) \land x \notin C) \\ &\quad{} \lor ((x \in A \land x \in B) \land x \in C) \lor ((x \notin A \land x \notin B) \land x \in C) \end{aligned} && \text{(By comm.\ of $\lor$)} \\\\
+		&\iff \begin{aligned}[t] &(((x \in A \land x \notin B) \lor (x \notin A \land x \in B)) \land x \notin C) \\ &\quad{} \lor (((x \in A \land x \in B) \lor (x \notin A \land x \notin B)) \land x \in C) \end{aligned} && \text{(By distrib.\ of $\land$ over $\lor$)} \\\\
+		&\iff (x \in (A \triangle B) \land x \notin C) \lor (x \notin (A \triangle B) \land x \in C) && \text{(By def.\ of $\triangle$)} \\\\
+		&\iff x \in ((A \triangle B) \triangle C) && \text{(By def.\ of $\triangle$)} \\
+	\end{align*}
+
+	Thus, since $x \in A \triangle (B \triangle C) \iff x \in (A \triangle B) \triangle C$, we know $(A \triangle B) \triangle C = A \triangle (B \triangle C)$ and hence $\triangle$ is associative on $S$. \\
+
+	(Note that a much more digestible (but lamer :P) proof that $(A \triangle (B \triangle C)) \subseteq (A \triangle B) \triangle C$ is given in the book.)
+\end{solution}
+
+\begin{exercise}{8}
+	If $S$ is a finite set, we can define a binary operation on $S$ by writing down all the values of $s_1 * s_2$ in a table. For instance, if $S = \{a, b, c, d\}$, then the following gives a binary operation on $S$:
+
+	\vspace{1em}
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{c|cccc}
+			$*$ & $a$ & $b$ & $c$ & $d$ \\
+			\hline
+			$a$ & $a$ & $c$ & $b$ & $d$ \\
+			$b$ & $c$ & $a$ & $d$ & $b$ \\
+			$c$ & $b$ & $d$ & $a$ & $c$ \\
+			$d$ & $d$ & $b$ & $c$ & $a$
+		\end{tabular}
+	\end{center}
+	\vspace{1em}
+
+	Here, for $s_1, s_2 \in S$, $s_1 * s_2$ is the element in row $s_1$ and column $s_2$.
+\end{exercise}
+
+\begin{subexercise}
+	Is the above binary operation commutative?
+\end{subexercise}
+
+\begin{solution}
+	Yes. This can be verified by inspection quite easily by noticing that the table is symmetric about its main diagonal.
+\end{solution}
+
+\begin{subexercise}
+	Is the above binary operation associative?
+\end{subexercise}
+
+\begin{solution}
+	No, since:
+	\begin{align*}
+		(a * b) * c = c * c = a \neq d = a * d = a * (b * c).
+	\end{align*}
+\end{solution}
+
+\begin{exercise}{9}
+	Consider a set $S$ with $n$ elements.
+\end{exercise}
+
+\begin{subexercise}
+	How many distinct binary operators can be defined on $S$?
+\end{subexercise}
+
+\begin{solution}
+	There are $n^{n^2}$ many possible distinct binary operators which can be defined on $S$. \\
+
+	Since $S$ has $n$ elements, we know that there are exactly $n \cdot n = n^2$ many unique ordered pairs of its elements. Because, for each such pair, a binary operator must associate to it an element of $S$, and since there are $n$ possible such associations for a given ordered pair because $S$ has $n$ elements, there are thus $n^{n \cdot n} = n^{n^2}$ many distinct, definable operators on $S$.
+\end{solution}
+
+\begin{subexercise}
+	How many distinct binary operators definable on $S$ are commutative?
+\end{subexercise}
+
+\begin{solution}
+	There are $n^{\frac{n^2 + n}{2}}$ many distinct commutative definable binary operators on $S$.
+
+	As stated earlier, there are $n^2$ many ordered pairs in $S$. Of these, $n$-many are of the form $(a, a)$, where $a \in S$ and hence $n^2 - n$ many are not. Clearly, commutativity necessitates that two ordered pairs in the latter case be associated with the same element in $S$. Thus, we get that there are:
+
+	\begin{gather*}
+		\left( n^n \right) \left( n^{\frac{n^2 - n}{2}} \right) = n^{n + \frac{n^2 - n}{2}} = n^{\frac{n^2 + n}{2}} \\
+	\end{gather*}
+
+	-many possible distinct commutative binary operators which can be defined on $S$.
+\end{solution}
+
+\ifdefined\iscombined\endinput\fi
+\end{document}
+

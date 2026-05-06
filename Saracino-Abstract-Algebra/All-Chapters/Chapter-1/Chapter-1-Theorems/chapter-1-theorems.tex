@@ -1,0 +1,121 @@
+\ifdefined\iscombined
+\else
+	\documentclass{article}
+	\usepackage{amsmath}
+	\usepackage{amssymb}
+	\usepackage{mathtools}
+	\usepackage{changepage}
+	\usepackage{sectsty}
+	\usepackage{hyperref}
+	\usepackage{fancyhdr}
+	\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+
+	\hypersetup{
+		colorlinks=true,
+		linkcolor=blue,
+		filecolor=magenta,
+		urlcolor=blue,
+		citecolor=blue,
+		anchorcolor=blue
+	}
+
+	\setlength{\parindent}{0cm}
+
+	\sectionfont{\fontsize{12}{12}\bfseries}
+
+	\newcounter{theorem}
+	\newcounter{lemma}
+	\newcounter{corollary}
+	\newcounter{proposition}
+	\renewcommand{\thetheorem}{\arabic{theorem}}
+	\renewcommand{\thelemma}{\arabic{lemma}}
+	\renewcommand{\thecorollary}{\arabic{corollary}}
+	\renewcommand{\theproposition}{\arabic{proposition}}
+
+	\newenvironment{theorem}[1][]{
+		\refstepcounter{theorem}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Theorem \thetheorem:\else Theorem \thetheorem\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{lemma}[1][]{
+		\refstepcounter{lemma}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Lemma \thelemma:\else Lemma \thelemma\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{corollary}[1][]{
+		\refstepcounter{corollary}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Corollary \thecorollary:\else Corollary \thecorollary\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{proposition}[1][]{
+		\refstepcounter{proposition}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Proposition \theproposition:\else Proposition \theproposition\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{proof}{
+		\vspace{.5em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\emph{Proof:}\par\vspace{1em}
+		\setlength{\parindent}{0cm}
+	}{
+		\end{adjustwidth}
+	}
+
+	\newcommand{\defref}[1]{\ref{#1}}
+	\newcommand{\thmref}[1]{\ref{#1}}
+
+	\date{
+		\vspace{-.75em}
+		{\large \today}
+	}
+
+	\title{
+		\vspace*{-1.5em}
+		{\Huge Chapter 1} \\
+		\vspace{-1em}
+		\rule{\textwidth/4}{.01em} \\
+		\vspace{-.25em}
+		{\Large Theorems}
+		\vspace{-.75em}
+	}
+
+	\author{
+		{\large Matthew Farah}
+	}
+
+	\fancyhead{}
+	\fancyhead[L]{\today}
+	\fancyhead[R]{Chapter 1 - Theorems}
+
+	\begin{document}
+
+	\maketitle
+	\pagestyle{fancy}
+\fi
+
+\ifdefined\iscombined\endinput\fi
+\end{document}

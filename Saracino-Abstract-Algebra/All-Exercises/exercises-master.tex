@@ -1,0 +1,157 @@
+\def\iscombined{}
+\def\isprefixed{}
+\def\skipdefinitions{}
+\def\skiptheorems{}
+
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{braket}
+\usepackage{changepage}
+\usepackage{sectsty}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,patterns,decorations.pathmorphing,decorations.markings,shapes.geometric}
+\usepackage{tocloft}
+\usepackage{import}
+\usepackage{xr}
+
+\externaldocument[M-]{master}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,
+	urlcolor=blue,
+	citecolor=blue,
+	anchorcolor=blue
+}
+
+\setlength{\parindent}{0cm}
+\setlength\cftsecnumwidth{2.5em}
+
+\sectionfont{\fontsize{12}{12}\bfseries}
+
+\newcounter{definition}
+\newcounter{theorem}
+\newcounter{lemma}
+\newcounter{corollary}
+\newcounter{proposition}
+\newcounter{subexercise}
+\newcounter{step}
+\newcounter{exerciseidx}
+
+\renewcommand{\thesubexercise}{\alph{subexercise}}
+\renewcommand{\thestep}{\Roman{step}}
+\renewcommand{\theHsubexercise}{\thesection.\arabic{exerciseidx}.\arabic{subexercise}}
+\renewcommand{\theHstep}{\thesection.\arabic{exerciseidx}.\arabic{subexercise}.\arabic{step}}
+
+\newenvironment{exercise}[1]{
+	\refstepcounter{exerciseidx}
+	\setcounter{subexercise}{0}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{Exercise #1.}
+	\ignorespaces
+}{
+	\vspace{.5em}
+	\end{adjustwidth}
+}
+
+\newenvironment{subexercise}{
+	\setcounter{step}{0}
+	\refstepcounter{subexercise}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{(\thesubexercise)}
+	\ignorespaces
+}{
+	\par
+	\vspace{1em}
+	\end{adjustwidth}
+}
+
+\newenvironment{solution}{
+	\vspace{.5em}
+	\par
+	\begin{adjustwidth}{1.5em}{}
+	\textbf{Solution:}
+	\par
+	\vspace{.5em}
+}{
+	\vspace{1em}
+	\end{adjustwidth}
+}
+
+\newenvironment{step}{
+	\refstepcounter{step}
+	\vspace{1em}\par\noindent
+	\ignorespaces\noindent\textbf{(\thestep)}
+	\ignorespaces
+}{
+	\par
+	\vspace{1.5em}
+}
+
+\newcommand{\chaptertitle}[2]{
+	\setcounter{definition}{0}
+	\setcounter{theorem}{0}
+	\setcounter{lemma}{0}
+	\setcounter{corollary}{0}
+	\setcounter{proposition}{0}
+	\setcounter{exerciseidx}{0}
+	\setcounter{section}{#1}
+	\addtocounter{section}{-1}
+	\refstepcounter{section}
+	\label{ch:#1}
+	\addcontentsline{toc}{section}{Chapter #1: #2}
+	\par
+	\begin{center}
+		{\Huge {Chapter #1}} \\[.5em]
+		\rule{\textwidth/2}{.01em} \\[.5em]
+		{\Large #2}
+	\end{center}
+	\vspace{1em}
+}
+
+\newcommand{\defref}[1]{\ref{M-#1}}
+\newcommand{\thmref}[1]{\ref{M-#1}}
+
+\date{
+	\vspace{-.75em}
+	{\large \today}
+}
+
+\title{
+	\vspace*{-1.5em}
+	{\Huge Saracino's Abstract Algebra} \\
+	\vspace{-1em}
+	\rule{\textwidth/2}{.01em} \\
+	\vspace{-.25em}
+	{\Large Exercises}
+	\vspace{-.75em}
+}
+
+\author{
+	{\large Matthew Farah}
+}
+
+\fancyhead{}
+\fancyhead[L]{\today}
+\fancyhead[R]{Saracino's Abstract Algebra - Exercises}
+
+\begin{document}
+
+\maketitle
+\pagestyle{fancy}
+\tableofcontents
+\newpage
+
+\input{includes.tex}
+
+\end{document}

@@ -1,0 +1,159 @@
+\def\iscombined{}
+\def\isprefixed{}
+\def\skipdefinitions{}
+\def\skipexercises{}
+
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{changepage}
+\usepackage{sectsty}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{tocloft}
+\usepackage{import}
+\usepackage{xr}
+
+\externaldocument[M-]{master}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,
+	urlcolor=blue,
+	citecolor=blue,
+	anchorcolor=blue
+}
+
+\setlength{\parindent}{0cm}
+\setlength\cftsecnumwidth{2.5em}
+
+\sectionfont{\fontsize{12}{12}\bfseries}
+
+\newcounter{definition}
+\newcounter{theorem}
+\newcounter{lemma}
+\newcounter{corollary}
+\newcounter{proposition}
+\newcounter{subexercise}
+\newcounter{step}
+\newcounter{exerciseidx}
+
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\thelemma}{\thesection.\arabic{lemma}}
+\renewcommand{\thecorollary}{\thesection.\arabic{corollary}}
+\renewcommand{\theproposition}{\thesection.\arabic{proposition}}
+
+\newenvironment{theorem}[1][]{
+	\refstepcounter{theorem}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{\ifx&#1&Theorem \thetheorem:\else Theorem \thetheorem\ (#1):\fi}
+	\ignorespaces
+}{
+	\vspace{.5em}
+	\end{adjustwidth}
+}
+
+\newenvironment{lemma}[1][]{
+	\refstepcounter{lemma}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{\ifx&#1&Lemma \thelemma:\else Lemma \thelemma\ (#1):\fi}
+	\ignorespaces
+}{
+	\vspace{.5em}
+	\end{adjustwidth}
+}
+
+\newenvironment{corollary}[1][]{
+	\refstepcounter{corollary}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{\ifx&#1&Corollary \thecorollary:\else Corollary \thecorollary\ (#1):\fi}
+	\ignorespaces
+}{
+	\vspace{.5em}
+	\end{adjustwidth}
+}
+
+\newenvironment{proposition}[1][]{
+	\refstepcounter{proposition}
+	\vspace{1em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\noindent\textbf{\ifx&#1&Proposition \theproposition:\else Proposition \theproposition\ (#1):\fi}
+	\ignorespaces
+}{
+	\vspace{.5em}
+	\end{adjustwidth}
+}
+
+\newenvironment{proof}{
+	\vspace{.5em}\par\noindent
+	\begin{adjustwidth}{1.5em}{}
+	\emph{Proof:}\par\vspace{1em}
+	\setlength{\parindent}{0cm}
+}{
+	\end{adjustwidth}
+}
+
+\newcommand{\chaptertitle}[2]{
+	\setcounter{definition}{0}
+	\setcounter{theorem}{0}
+	\setcounter{lemma}{0}
+	\setcounter{corollary}{0}
+	\setcounter{proposition}{0}
+	\setcounter{exerciseidx}{0}
+	\setcounter{section}{#1}
+	\addtocounter{section}{-1}
+	\refstepcounter{section}
+	\label{ch:#1}
+	\addcontentsline{toc}{section}{Chapter #1: #2}
+	\par
+	\begin{center}
+		{\Huge {Chapter #1}} \\[.5em]
+		\rule{\textwidth/2}{.01em} \\[.5em]
+		{\Large #2}
+	\end{center}
+	\vspace{1em}
+}
+
+\newcommand{\defref}[1]{\ref{M-#1}}
+\newcommand{\thmref}[1]{\ref{M-#1}}
+
+\date{
+	\vspace{-.75em}
+	{\large \today}
+}
+
+\title{
+	\vspace*{-1.5em}
+	{\Huge Saracino's Abstract Algebra} \\
+	\vspace{-1em}
+	\rule{\textwidth/2}{.01em} \\
+	\vspace{-.25em}
+	{\Large Theorems}
+	\vspace{-.75em}
+}
+
+\author{
+	{\large Matthew Farah}
+}
+
+\fancyhead{}
+\fancyhead[L]{\today}
+\fancyhead[R]{Saracino's Abstract Algebra - Theorems}
+
+\begin{document}
+
+\maketitle
+\pagestyle{fancy}
+\tableofcontents
+\newpage
+
+\input{includes.tex}
+
+\end{document}

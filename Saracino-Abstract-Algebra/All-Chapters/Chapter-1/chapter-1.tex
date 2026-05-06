@@ -1,0 +1,207 @@
+\ifdefined\iscombined
+	\chaptertitle{1}{Binary Operations}
+\else
+	\def\chapterstandalone{}
+	\def\iscombined{}
+	\documentclass{article}
+	\usepackage{amsmath}
+	\usepackage{amssymb}
+	\usepackage{mathtools}
+	\usepackage{changepage}
+	\usepackage{sectsty}
+	\usepackage{hyperref}
+	\usepackage{fancyhdr}
+	\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+	\usepackage{float}
+	\usepackage{tikz}
+	\usetikzlibrary{arrows,calc,patterns,decorations.pathmorphing,decorations.markings,shapes.geometric}
+	\usepackage{import}
+
+	\hypersetup{
+		colorlinks=true,
+		linkcolor=blue,
+		filecolor=magenta,
+		urlcolor=blue,
+		citecolor=blue,
+		anchorcolor=blue
+	}
+
+	\setlength{\parindent}{0cm}
+
+	\sectionfont{\fontsize{12}{12}\bfseries}
+
+	\newcounter{definition}
+	\newcounter{theorem}
+	\newcounter{lemma}
+	\newcounter{corollary}
+	\newcounter{proposition}
+	\newcounter{subexercise}
+	\newcounter{step}
+	\newcounter{exerciseidx}
+	\renewcommand{\thedefinition}{\arabic{definition}}
+	\renewcommand{\thetheorem}{\arabic{theorem}}
+	\renewcommand{\thelemma}{\arabic{lemma}}
+	\renewcommand{\thecorollary}{\arabic{corollary}}
+	\renewcommand{\theproposition}{\arabic{proposition}}
+	\renewcommand{\thesubexercise}{\alph{subexercise}}
+	\renewcommand{\thestep}{\Roman{step}}
+	\renewcommand{\theHsubexercise}{\arabic{exerciseidx}.\arabic{subexercise}}
+	\renewcommand{\theHstep}{\arabic{exerciseidx}.\arabic{subexercise}.\arabic{step}}
+
+	\newenvironment{definition}[1][]{
+		\refstepcounter{definition}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Definition \thedefinition:\else Definition \thedefinition\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{theorem}[1][]{
+		\refstepcounter{theorem}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Theorem \thetheorem:\else Theorem \thetheorem\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{lemma}[1][]{
+		\refstepcounter{lemma}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Lemma \thelemma:\else Lemma \thelemma\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{corollary}[1][]{
+		\refstepcounter{corollary}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Corollary \thecorollary:\else Corollary \thecorollary\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{proposition}[1][]{
+		\refstepcounter{proposition}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{\ifx&#1&Proposition \theproposition:\else Proposition \theproposition\ (#1):\fi}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{exercise}[1]{
+		\refstepcounter{exerciseidx}
+		\setcounter{subexercise}{0}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{Exercise #1.}
+		\ignorespaces
+	}{
+		\vspace{.5em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{subexercise}{
+		\setcounter{step}{0}
+		\refstepcounter{subexercise}
+		\vspace{1em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\noindent\textbf{(\thesubexercise)}
+		\ignorespaces
+	}{
+		\par
+		\vspace{1em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{solution}{
+		\vspace{.5em}
+		\par
+		\begin{adjustwidth}{1.5em}{}
+		\textbf{Solution:}
+		\par
+		\vspace{.5em}
+	}{
+		\vspace{1em}
+		\end{adjustwidth}
+	}
+
+	\newenvironment{step}{
+		\refstepcounter{step}
+		\vspace{1em}\par\noindent
+		\ignorespaces\noindent\textbf{(\thestep)}
+		\ignorespaces
+	}{
+		\par
+		\vspace{1.5em}
+	}
+
+	\newenvironment{proof}{
+		\vspace{.5em}\par\noindent
+		\begin{adjustwidth}{1.5em}{}
+		\emph{Proof:}\par\vspace{1em}
+		\setlength{\parindent}{0cm}
+	}{
+		\end{adjustwidth}
+	}
+
+	\newcommand{\defref}[1]{\ref{#1}}
+	\newcommand{\thmref}[1]{\ref{#1}}
+
+	\date{
+		\vspace{-.75em}
+		{\large \today}
+	}
+
+	\title{
+		\vspace*{-1.5em}
+		{\Huge Chapter 1} \\
+		\vspace{-1em}
+		\rule{\textwidth/4}{.01em} \\
+		\vspace{-.25em}
+		{\Large Binary Operations}
+		\vspace{-.75em}
+	}
+
+	\author{
+		{\large Matthew Farah}
+	}
+
+	\fancyhead{}
+	\fancyhead[L]{\today}
+	\fancyhead[R]{Chapter 1 - Binary Operations}
+
+	\begin{document}
+
+	\maketitle
+	\pagestyle{fancy}
+\fi
+
+\ifdefined\skipdefinitions\else
+	\subimport{Chapter-1-Definitions/}{chapter-1-definitions.tex}
+\fi
+
+\ifdefined\skiptheorems\else
+	\subimport{Chapter-1-Theorems/}{chapter-1-theorems.tex}
+\fi
+
+\ifdefined\skipexercises\else
+	\subimport{Chapter-1-Exercises/}{chapter-1-exercises.tex}
+\fi
+
+\ifdefined\chapterstandalone\else\endinput\fi
+\end{document}
